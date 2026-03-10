@@ -1,0 +1,138 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     VUE STATISTIQUES
+     ═════════════════════════════════════════════════════════════════════ -->
+<div class="page-header">
+  <h1>📊 Statistiques</h1>
+  <button class="btn-secondary" ng-click="vm.charger()">🔄 Actualiser</button>
+</div>
+
+<div class="loading-spinner" ng-if="vm.chargement">Chargement…</div>
+<div class="alert alert-erreur" ng-if="vm.erreur">{{ vm.erreur }}</div>
+
+<div ng-if="vm.stats && !vm.chargement">
+
+  <!-- ── Cartes totaux ──────────────────────────────────────────────────── -->
+  <div class="stats-kpi-grid">
+    <div class="kpi-card kpi-blue">
+      <div class="kpi-value">{{ vm.stats.totaux.total_reservations }}</div>
+      <div class="kpi-label">Réservations</div>
+    </div>
+    <div class="kpi-card kpi-green">
+      <div class="kpi-value">{{ vm.stats.totaux.total_clients }}</div>
+      <div class="kpi-label">Clients</div>
+    </div>
+    <div class="kpi-card kpi-purple">
+      <div class="kpi-value">{{ vm.stats.totaux.total_salles }}</div>
+      <div class="kpi-label">Salles</div>
+    </div>
+    <div class="kpi-card kpi-orange">
+      <div class="kpi-value">{{ vm.nbReserve }}</div>
+      <div class="kpi-label">En attente</div>
+    </div>
+  </div>
+
+  <!-- ── Statuts en cours ───────────────────────────────────────────────── -->
+  <div class="stat-section">
+    <h2>Réservations par statut</h2>
+    <div class="statut-bars">
+      <div class="statut-bar-row">
+        <span class="statut-label">Réservé</span>
+        <div class="bar-track">
+          <div class="bar-fill bar-reserve"
+               ng-style="{'width': vm.largeurBarre(vm.nbReserve, vm.totalReservations) + '%'}">
+          </div>
+        </div>
+        <span class="statut-count">{{ vm.nbReserve }}</span>
+      </div>
+      <div class="statut-bar-row">
+        <span class="statut-label">En cours</span>
+        <div class="bar-track">
+          <div class="bar-fill bar-encours"
+               ng-style="{'width': vm.largeurBarre(vm.nbEnCours, vm.totalReservations) + '%'}">
+          </div>
+        </div>
+        <span class="statut-count">{{ vm.nbEnCours }}</span>
+      </div>
+      <div class="statut-bar-row">
+        <span class="statut-label">Terminé</span>
+        <div class="bar-track">
+          <div class="bar-fill bar-termine"
+               ng-style="{'width': vm.largeurBarre(vm.nbTermine, vm.totalReservations) + '%'}">
+          </div>
+        </div>
+        <span class="statut-count">{{ vm.nbTermine }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Occupation des salles ──────────────────────────────────────────── -->
+  <div class="stat-section">
+    <h2>Occupation des salles (en jours réservés)</h2>
+    <div class="table-empty" ng-if="vm.stats.occupationSalles.length === 0">
+      Aucune donnée disponible.
+    </div>
+    <div class="occupation-list" ng-if="vm.stats.occupationSalles.length > 0">
+      <div class="occ-row" ng-repeat="s in vm.stats.occupationSalles">
+        <div class="occ-label">
+          <span class="salle-badge" ng-class="s.salle_type === 'grande' ? 'badge-grande' : 'badge-petite'">
+            {{ s.salle_id }}
+          </span>
+          <span>{{ s.salle_type === 'grande' ? 'Grande' : 'Petite' }}
+            — {{ s.niveau === 0 ? 'RDC' : s.niveau + 'e ét.' }}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill"
+               ng-style="{'width': vm.largeurBarre(s.jours_reserves, vm.maxJours) + '%',
+                          'background': vm.couleurNiveau(s.niveau)}">
+          </div>
+        </div>
+        <span class="occ-val">{{ s.jours_reserves }} j / {{ s.nb_reservations }} rés.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Réservations par mois ─────────────────────────────────────────── -->
+  <div class="stat-section">
+    <h2>Réservations par mois (12 derniers mois)</h2>
+    <div class="table-empty" ng-if="vm.stats.parMois.length === 0">
+      Aucune réservation récente.
+    </div>
+    <div class="mois-chart" ng-if="vm.stats.parMois.length > 0">
+      <div class="mois-bar-col" ng-repeat="m in vm.stats.parMois">
+        <div class="mois-bar-wrap">
+          <div class="mois-bar-fill"
+               ng-style="{'height': vm.largeurBarre(m.nb, vm.maxMois) + '%'}">
+          </div>
+        </div>
+        <div class="mois-bar-label">{{ m.mois }}</div>
+        <div class="mois-bar-val">{{ m.nb }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Top clients ────────────────────────────────────────────────────── -->
+  <div class="stat-section">
+    <h2>Top 10 clients</h2>
+    <div class="table-empty" ng-if="vm.stats.topClients.length === 0">
+      Aucun client enregistré.
+    </div>
+    <div class="table-responsive" ng-if="vm.stats.topClients.length > 0">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Client</th><th>Email</th><th>Réservations</th></tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="c in vm.stats.topClients">
+            <td>{{ $index + 1 }}</td>
+            <td>{{ c.prenom }} {{ c.nom }}</td>
+            <td>{{ c.email || '—' }}</td>
+            <td>
+              <span class="badge badge-reserve">{{ c.nb_reservations }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

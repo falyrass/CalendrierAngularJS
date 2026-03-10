@@ -1,0 +1,109 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     VUE CALENDRIER — Jour / Semaine / Mois
+     ═════════════════════════════════════════════════════════════════════ -->
+<div class="page-header">
+  <h1>📅 Calendrier des réservations</h1>
+
+  <!-- Sélecteur de vue -->
+  <div class="vue-selector">
+    <button ng-class="{'btn-active': vm.vue==='jour'}"    ng-click="vm.changerVue('jour')">    Jour    </button>
+    <button ng-class="{'btn-active': vm.vue==='semaine'}" ng-click="vm.changerVue('semaine')"> Semaine </button>
+    <button ng-class="{'btn-active': vm.vue==='mois'}"    ng-click="vm.changerVue('mois')">    Mois    </button>
+  </div>
+</div>
+
+<!-- Barre de navigation temporelle -->
+<div class="cal-toolbar">
+  <button class="btn-nav" ng-click="vm.precedent()">&#8592;</button>
+  <span class="cal-titre">{{ vm.titre() }}</span>
+  <button class="btn-nav" ng-click="vm.suivant()">&#8594;</button>
+  <button class="btn-today" ng-click="vm.aujourd_hui()">Aujourd'hui</button>
+
+  <div class="cal-loading" ng-if="vm.chargement">Chargement…</div>
+</div>
+
+<div class="alert alert-erreur" ng-if="vm.erreur">{{ vm.erreur }}</div>
+
+<!-- ──────────────────────────────────────────────────────────────────────
+     VUE JOUR
+     ────────────────────────────────────────────────────────────────────── -->
+<div ng-if="vm.vue === 'jour' && vm.vueJour" class="cal-jour">
+  <div class="salle-row" ng-repeat="ligne in vm.vueJour.salles">
+    <div class="salle-label"
+         ng-class="{'label-grande': ligne.salle.type==='grande', 'label-petite': ligne.salle.type==='petite'}">
+      <span class="salle-id">{{ ligne.salle.id }}</span>
+      <span class="salle-info">
+        {{ ligne.salle.type === 'grande' ? 'Grande' : 'Petite' }}
+        <br/>
+        <small>{{ ligne.salle.niveau === 0 ? 'RDC' : ligne.salle.niveau + 'e ét.' }}</small>
+      </span>
+    </div>
+    <div class="salle-slots">
+      <div ng-if="ligne.reservations.length === 0" class="slot-libre">
+        Libre
+      </div>
+      <div class="slot-resa"
+           ng-repeat="r in ligne.reservations"
+           ng-style="{'border-left-color': vm.couleurStatut(r.statut)}">
+        <div class="slot-client">{{ r.prenom }} {{ r.nom }}</div>
+        <div class="slot-horaire">
+          {{ r.date_debut | date:'HH:mm' }} – {{ r.date_fin | date:'HH:mm' }}
+        </div>
+        <span class="badge" ng-class="vm.classeStatut(r.statut)">{{ r.statut | statutLabel }}</span>
+        <div class="slot-motif" ng-if="r.motif"><em>{{ r.motif }}</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────────────────────────────
+     VUE SEMAINE
+     ────────────────────────────────────────────────────────────────────── -->
+<div ng-if="vm.vue === 'semaine' && vm.vueSemaine" class="cal-semaine">
+  <div class="semaine-grid">
+    <div class="semaine-jour" ng-repeat="jour in vm.vueSemaine.jours">
+      <div class="jour-header" ng-class="{'jour-today': jour.date === (vm.dateRef | date:'yyyy-MM-dd')}">
+        <div class="jour-nom">{{ jour.dateObj | date:'EEE' }}</div>
+        <div class="jour-num">{{ jour.dateObj | date:'d' }}</div>
+      </div>
+      <div class="jour-body">
+        <div ng-if="jour.reservations.length === 0" class="jour-libre">—</div>
+        <div class="mini-resa"
+             ng-repeat="r in jour.reservations"
+             ng-style="{'background': vm.couleurStatut(r.statut)}">
+          <div class="mini-salle">Salle {{ r.salle_id }}</div>
+          <div class="mini-client">{{ r.prenom }} {{ r.nom }}</div>
+          <div class="mini-horaire">{{ r.date_debut | date:'HH:mm' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ──────────────────────────────────────────────────────────────────────
+     VUE MOIS
+     ────────────────────────────────────────────────────────────────────── -->
+<div ng-if="vm.vue === 'mois' && vm.vueMois" class="cal-mois">
+  <!-- Entête jours de la semaine -->
+  <div class="mois-entete">
+    <div ng-repeat="j in ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']" class="mois-jour-label">{{ j }}</div>
+  </div>
+  <!-- Grille -->
+  <div class="mois-semaine" ng-repeat="semaine in vm.vueMois.semaines">
+    <div class="mois-cellule"
+         ng-repeat="jour in semaine"
+         ng-class="{'hors-mois': !jour.dansLeMois, 'cell-today': jour.date === (vm.dateRef | date:'yyyy-MM-dd')}">
+      <div class="cell-date">{{ jour.dateObj | date:'d' }}</div>
+      <div class="cell-resas">
+        <div class="cell-resa"
+             ng-repeat="r in jour.reservations | limitTo:3"
+             ng-style="{'background': vm.couleurStatut(r.statut)}">
+          {{ r.prenom }} {{ r.nom }} — Salle {{ r.salle_id }}
+        </div>
+        <div class="cell-more" ng-if="jour.reservations.length > 3">
+          +{{ jour.reservations.length - 3 }} autre(s)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
