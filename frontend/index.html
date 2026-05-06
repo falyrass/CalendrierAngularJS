@@ -4,17 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gestion des Réservations — Hôtel</title>
-
   <!-- AngularJS 1.8 + ngRoute (CDN) -->
   <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
-
   <!-- CSS app -->
   <link rel="stylesheet" href="css/app.css" />
 </head>
 <body>
-
-  <!-- ── Barre de navigation ─────────────────────────────────────────────── -->
   <nav class="navbar">
     <div class="navbar-brand">
       <span class="brand-icon">🏨</span>
@@ -47,27 +43,20 @@
       ☰
     </button>
   </nav>
-
-  <!-- ── Contenu principal ───────────────────────────────────────────────── -->
   <main class="main-content">
     <div ng-view class="view-container"></div>
   </main>
-
-  <!-- ── Scripts AngularJS ───────────────────────────────────────────────── -->
   <script src="js/app.js"></script>
-
   <!-- Services -->
   <script src="js/services/salleService.js"></script>
   <script src="js/services/clientService.js"></script>
   <script src="js/services/reservationService.js"></script>
   <script src="js/services/statsService.js"></script>
-
   <!-- Contrôleurs -->
   <script src="js/controllers/calendrierCtrl.js"></script>
   <script src="js/controllers/reservationsCtrl.js"></script>
   <script src="js/controllers/clientsCtrl.js"></script>
   <script src="js/controllers/statsCtrl.js"></script>
-
   <!-- Contrôleur de navigation (actif/inactif) -->
   <script>
     angular.module('reservationApp')

@@ -1,7 +1,5 @@
 'use strict';
-
 angular.module('reservationApp')
-
 .factory('ReservationService', ['$http', 'API_URL', function ($http, API_URL) {
   var base = API_URL + '/reservations';
   return {

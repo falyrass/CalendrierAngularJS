@@ -1,15 +1,11 @@
 'use strict';
-
 /**
  * Module principal — Gestion des Réservations de Salles
  * Stack : AngularJS 1.8 + angular-route
  */
 angular.module('reservationApp', ['ngRoute'])
-
-// ── Configuration des routes ──────────────────────────────────────────────────
 .config(['$routeProvider', '$locationProvider', function ($routeProvider, $locationProvider) {
   $locationProvider.hashPrefix('!');
-
   $routeProvider
     .when('/calendrier', {
       templateUrl : 'views/calendrier.html',
@@ -33,11 +29,7 @@ angular.module('reservationApp', ['ngRoute'])
     })
     .otherwise({ redirectTo: '/calendrier' });
 }])
-
-// ── Constante API ─────────────────────────────────────────────────────────────
 .constant('API_URL', 'http://localhost:3000/api')
-
-// ── Filtre : libellé de salle ─────────────────────────────────────────────────
 .filter('salleName', function () {
   return function (salle_id) {
     if (!salle_id) return '';
@@ -55,16 +47,12 @@ angular.module('reservationApp', ['ngRoute'])
     return typeLabel + ' — ' + niveauLabel + ' (Salle ' + salle_id + ')';
   };
 })
-
-// ── Filtre : libellé statut ────────────────────────────────────────────────────
 .filter('statutLabel', function () {
   return function (statut) {
     var map = { reserve: 'Réservé', en_cours: 'En cours', termine: 'Terminé' };
     return map[statut] || statut;
   };
 })
-
-// ── Filtre : libellé niveau ────────────────────────────────────────────────────
 .filter('niveauLabel', function () {
   return function (n) {
     return n === 0 ? 'Rez-de-chaussée' : n + 'e étage';

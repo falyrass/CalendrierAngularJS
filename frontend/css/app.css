@@ -2,8 +2,6 @@
    app.css — Hôtel Gestion des Réservations
    Design : moderne, responsive, palette bleue/blanc/gris
    ══════════════════════════════════════════════════════════════════════════ */
-
-/* ── Variables ────────────────────────────────────────────────────────────── */
 :root {
   --primary       : #2563eb;
   --primary-dark  : #1d4ed8;
@@ -23,8 +21,6 @@
   --nav-height    : 60px;
   --font          : 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
-
-/* ── Reset ────────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 15px; scroll-behavior: smooth; }
 body {
@@ -35,8 +31,6 @@ body {
 }
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; font-family: inherit; }
-
-/* ── Navbar ───────────────────────────────────────────────────────────────── */
 .navbar {
   position        : fixed;
   top             : 0;
@@ -90,8 +84,6 @@ button { cursor: pointer; font-family: inherit; }
   font-size  : 1.5rem;
   margin-left: auto;
 }
-
-/* ── Contenu principal ────────────────────────────────────────────────────── */
 .main-content {
   margin-top  : var(--nav-height);
   padding     : 1.5rem;
@@ -99,8 +91,6 @@ button { cursor: pointer; font-family: inherit; }
   margin-left : auto;
   margin-right: auto;
 }
-
-/* ── En-tête de page ──────────────────────────────────────────────────────── */
 .page-header {
   display         : flex;
   align-items     : center;
@@ -110,8 +100,6 @@ button { cursor: pointer; font-family: inherit; }
   margin-bottom   : 1.25rem;
 }
 .page-header h1 { font-size: 1.5rem; font-weight: 700; }
-
-/* ── Cards ────────────────────────────────────────────────────────────────── */
 .card {
   background    : var(--bg-card);
   border-radius : var(--radius);
@@ -121,8 +109,6 @@ button { cursor: pointer; font-family: inherit; }
 }
 .form-card { border-top: 3px solid var(--primary); }
 .form-card h2 { font-size: 1.1rem; margin-bottom: 1rem; color: var(--primary); }
-
-/* ── Alertes ──────────────────────────────────────────────────────────────── */
 .alert {
   border-radius   : var(--radius);
   padding         : .75rem 1rem;
@@ -131,8 +117,6 @@ button { cursor: pointer; font-family: inherit; }
 }
 .alert-succes { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 .alert-erreur { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-
-/* ── Formulaires ──────────────────────────────────────────────────────────── */
 .form-grid {
   display               : grid;
   grid-template-columns : repeat(auto-fill, minmax(240px, 1fr));
@@ -154,10 +138,7 @@ button { cursor: pointer; font-family: inherit; }
 }
 .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
 textarea.form-control { resize: vertical; }
-
 .form-actions { display: flex; gap: .75rem; margin-top: 1.25rem; }
-
-/* ── Boutons ──────────────────────────────────────────────────────────────── */
 .btn-primary, .btn-secondary, .btn-sm {
   border        : none;
   border-radius : 7px;
@@ -185,8 +166,6 @@ textarea.form-control { resize: vertical; }
 .btn-info    { background: #e0f2fe; color: var(--info); }
 .btn-statut  { background: #f1f5f9; color: var(--muted); }
 .btn-today   { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 7px; padding: .4rem .9rem; font-weight: 600; font-size: .88rem; }
-
-/* ── Badges ───────────────────────────────────────────────────────────────── */
 .badge {
   display       : inline-block;
   padding       : .2rem .6rem;
@@ -199,8 +178,6 @@ textarea.form-control { resize: vertical; }
 .badge-termine                  { background: #f1f5f9; color: #475569; }
 .badge-grande                   { background: #f0fdf4; color: #166534; font-weight: 700; }
 .badge-petite                   { background: #fefce8; color: #854d0e; }
-
-/* ── Filtres ──────────────────────────────────────────────────────────────── */
 .filtres-bar {
   display   : flex;
   gap       : .75rem;
@@ -224,8 +201,6 @@ textarea.form-control { resize: vertical; }
   font-family   : var(--font);
   font-size     : .9rem;
 }
-
-/* ── Loading / Messages ───────────────────────────────────────────────────── */
 .loading-spinner, .cal-loading {
   text-align  : center;
   padding     : 1.5rem;
@@ -233,8 +208,6 @@ textarea.form-control { resize: vertical; }
   font-style  : italic;
 }
 .table-empty { padding: 2rem; text-align: center; color: var(--muted); font-style: italic; }
-
-/* ── Table ────────────────────────────────────────────────────────────────── */
 .table-responsive { overflow-x: auto; }
 .data-table {
   width           : 100%;
@@ -270,11 +243,9 @@ textarea.form-control { resize: vertical; }
   background    : var(--primary-light);
   color         : var(--primary-dark);
 }
-
 /* ══════════════════════════════════════════════════════════════════════════
    CALENDRIER
    ══════════════════════════════════════════════════════════════════════ */
-
 /* Sélecteur de vue */
 .vue-selector {
   display     : flex;
@@ -298,7 +269,6 @@ textarea.form-control { resize: vertical; }
   background : var(--primary);
   color      : #fff;
 }
-
 /* Barre de nav calendrier */
 .cal-toolbar {
   display         : flex;
@@ -328,8 +298,6 @@ textarea.form-control { resize: vertical; }
   transition    : background .2s;
 }
 .btn-nav:hover { background: var(--primary-light); }
-
-/* ── Vue Jour ─────────────────────────────────────────────────────────────── */
 .cal-jour {
   background    : var(--bg-card);
   border-radius : var(--radius);
@@ -342,7 +310,6 @@ textarea.form-control { resize: vertical; }
   min-height  : 72px;
 }
 .salle-row:last-child { border-bottom: none; }
-
 .salle-label {
   display         : flex;
   align-items     : center;
@@ -364,7 +331,6 @@ textarea.form-control { resize: vertical; }
   border-radius: 6px;
   padding      : .2rem .45rem;
 }
-
 .salle-slots {
   display     : flex;
   flex-wrap   : wrap;
@@ -392,8 +358,6 @@ textarea.form-control { resize: vertical; }
 .slot-client  { font-weight: 700; font-size: .9rem; }
 .slot-horaire { font-size: .82rem; color: var(--muted); margin-top: .15rem; }
 .slot-motif   { font-size: .78rem; color: var(--muted); margin-top: .2rem; }
-
-/* ── Vue Semaine ──────────────────────────────────────────────────────────── */
 .semaine-grid {
   display               : grid;
   grid-template-columns : repeat(7, 1fr);
@@ -427,7 +391,6 @@ textarea.form-control { resize: vertical; }
 .jour-num { font-size: 1.1rem; font-weight: 700; }
 .jour-body { padding: .4rem; display: flex; flex-direction: column; gap: .3rem; }
 .jour-libre { font-size: .8rem; color: var(--muted); text-align: center; padding: .5rem; font-style: italic; }
-
 .mini-resa {
   border-radius : 5px;
   padding       : .3rem .5rem;
@@ -437,8 +400,6 @@ textarea.form-control { resize: vertical; }
 .mini-salle   { font-weight: 700; }
 .mini-client  { opacity: .9; }
 .mini-horaire { opacity: .75; font-size: .72rem; }
-
-/* ── Vue Mois ─────────────────────────────────────────────────────────────── */
 .cal-mois {
   background    : var(--bg-card);
   border-radius : var(--radius);
@@ -498,7 +459,6 @@ textarea.form-control { resize: vertical; }
   max-width     : 100%;
 }
 .cell-more { font-size: .7rem; color: var(--muted); text-align: right; }
-
 /* ══════════════════════════════════════════════════════════════════════════
    CLIENTS (grille cards)
    ══════════════════════════════════════════════════════════════════════ */
@@ -537,7 +497,6 @@ textarea.form-control { resize: vertical; }
 .client-nom    { font-weight: 700; font-size: 1rem; }
 .client-detail { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
 .client-actions { display: flex; flex-direction: column; gap: .3rem; flex-shrink: 0; }
-
 .detail-header {
   display         : flex;
   align-items     : center;
@@ -546,7 +505,6 @@ textarea.form-control { resize: vertical; }
   gap             : .5rem;
   margin-bottom   : 1rem;
 }
-
 /* ══════════════════════════════════════════════════════════════════════════
    STATISTIQUES
    ══════════════════════════════════════════════════════════════════════ */
@@ -568,10 +526,8 @@ textarea.form-control { resize: vertical; }
 .kpi-green  { background: #dcfce7; color: #166534; }
 .kpi-purple { background: #ede9fe; color: #6d28d9; }
 .kpi-orange { background: #fef3c7; color: #92400e; }
-
 .stat-section { margin-bottom: 2rem; }
 .stat-section h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: .85rem; color: var(--text); }
-
 /* Barres statut */
 .statut-bars { display: flex; flex-direction: column; gap: .75rem; }
 .statut-bar-row {
@@ -598,7 +554,6 @@ textarea.form-control { resize: vertical; }
 .bar-encours { background: var(--warning); }
 .bar-termine { background: var(--muted); }
 .statut-count { font-weight: 700; text-align: center; }
-
 /* Occupation salles */
 .occupation-list { display: flex; flex-direction: column; gap: .6rem; }
 .occ-row {
@@ -609,7 +564,6 @@ textarea.form-control { resize: vertical; }
 }
 .occ-label { display: flex; align-items: center; gap: .5rem; font-size: .88rem; }
 .occ-val   { font-size: .82rem; color: var(--muted); text-align: right; }
-
 /* Graphique mensuel (barres verticales) */
 .mois-chart {
   display     : flex;
@@ -644,7 +598,6 @@ textarea.form-control { resize: vertical; }
 }
 .mois-bar-label { font-size: .68rem; color: var(--muted); text-align: center; }
 .mois-bar-val   { font-size: .75rem; font-weight: 700; color: var(--text); }
-
 /* ══════════════════════════════════════════════════════════════════════════
    RESPONSIVE MOBILE
    ══════════════════════════════════════════════════════════════════════ */
@@ -663,22 +616,18 @@ textarea.form-control { resize: vertical; }
   }
   .navbar-menu.open { display: flex; }
   .navbar-toggle    { display: block; }
-
   .main-content { padding: .75rem; }
   .page-header  { flex-direction: column; align-items: flex-start; }
-
   .semaine-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: .35rem;
   }
   .occ-row { grid-template-columns: 140px 1fr; }
   .occ-val { grid-column: 1 / -1; }
-
   .stats-kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .statut-bar-row { grid-template-columns: 70px 1fr 30px; }
   .salle-label { min-width: 90px; }
 }
-
 @media (max-width: 480px) {
   .semaine-grid { grid-template-columns: repeat(2, 1fr); }
   .clients-grid { grid-template-columns: 1fr; }
