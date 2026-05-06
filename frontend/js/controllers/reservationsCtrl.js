@@ -1,9 +1,12 @@
 'use strict';
+
 angular.module('reservationApp')
+
 .controller('ReservationsCtrl', [
   '$scope', 'ReservationService', 'ClientService', 'SalleService',
   function ($scope, ReservationService, ClientService, SalleService) {
     var vm = this;
+
     vm.reservations = [];
     vm.salles       = [];
     vm.clients      = [];
@@ -14,8 +17,11 @@ angular.module('reservationApp')
     vm.enEdition    = false;
     vm.filtreStatut = '';
     vm.recherche    = '';
+
     // Modèle du formulaire
     vm.form = {};
+
+    // ── Chargement initial ────────────────────────────────────────────────────
     vm.charger = function () {
       vm.chargement = true;
       ReservationService.liste({})
@@ -23,9 +29,12 @@ angular.module('reservationApp')
         .catch(function () { vm.erreur = 'Erreur de chargement'; })
         .finally(function () { vm.chargement = false; });
     };
+
     SalleService.liste().then(function (r) { vm.salles = r.data; });
     ClientService.liste().then(function (r) { vm.clients = r.data; });
     vm.charger();
+
+    // ── Filtrage ──────────────────────────────────────────────────────────────
     vm.reservationsFiltrees = function () {
       return vm.reservations.filter(function (r) {
         var matchStatut = !vm.filtreStatut || r.statut === vm.filtreStatut;
@@ -37,6 +46,8 @@ angular.module('reservationApp')
         return matchStatut && matchRecherche;
       });
     };
+
+    // ── Nouveau / Modifier ────────────────────────────────────────────────────
     vm.nouveau = function () {
       vm.form      = { statut: 'reserve' };
       vm.modeForm  = true;
@@ -44,6 +55,7 @@ angular.module('reservationApp')
       vm.erreur    = null;
       vm.message   = null;
     };
+
     vm.editer = function (reservation) {
       vm.form = angular.copy(reservation);
       // Convertir les dates ISO en objets Date pour les inputs datetime-local
@@ -54,10 +66,13 @@ angular.module('reservationApp')
       vm.erreur      = null;
       vm.message     = null;
     };
+
     vm.annulerForm = function () {
       vm.modeForm = false;
       vm.form     = {};
     };
+
+    // ── Sauvegarde ────────────────────────────────────────────────────────────
     vm.sauvegarder = function () {
       if (!vm.form._debut || !vm.form._fin) {
         vm.erreur = 'Les dates sont obligatoires.';
@@ -71,9 +86,11 @@ angular.module('reservationApp')
         statut     : vm.form.statut || 'reserve',
         motif      : vm.form.motif || null
       };
+
       var promesse = vm.enEdition
         ? ReservationService.modifier(vm.form.id, payload)
         : ReservationService.creer(payload);
+
       promesse
         .then(function () {
           vm.message = vm.enEdition ? 'Réservation modifiée.' : 'Réservation créée.';
@@ -84,6 +101,8 @@ angular.module('reservationApp')
           vm.erreur = (err.data && err.data.erreur) || 'Erreur lors de la sauvegarde';
         });
     };
+
+    // ── Changer statut ────────────────────────────────────────────────────────
     vm.changerStatut = function (reservation, statut) {
       ReservationService.changerStatut(reservation.id, statut)
         .then(function () {
@@ -92,6 +111,8 @@ angular.module('reservationApp')
         })
         .catch(function () { vm.erreur = 'Impossible de modifier le statut'; });
     };
+
+    // ── Supprimer ─────────────────────────────────────────────────────────────
     vm.supprimer = function (reservation) {
       if (!confirm('Supprimer définitivement cette réservation ?')) return;
       ReservationService.supprimer(reservation.id)

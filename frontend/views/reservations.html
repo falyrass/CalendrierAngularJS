@@ -5,9 +5,11 @@
   <h1>📋 Réservations</h1>
   <button class="btn-primary" ng-click="vm.nouveau()">+ Nouvelle réservation</button>
 </div>
+
 <!-- Alertes -->
 <div class="alert alert-succes" ng-if="vm.message">{{ vm.message }}</div>
 <div class="alert alert-erreur" ng-if="vm.erreur">{{ vm.erreur }}</div>
+
 <!-- Filtres -->
 <div class="filtres-bar">
   <input type="text" placeholder="Recherche client ou salle…"
@@ -19,8 +21,11 @@
     <option value="termine">Terminé</option>
   </select>
 </div>
+
+<!-- ── Formulaire (création / modification) ──────────────────────────────── -->
 <div class="card form-card" ng-if="vm.modeForm">
   <h2>{{ vm.enEdition ? 'Modifier la réservation' : 'Nouvelle réservation' }}</h2>
+
   <div class="form-grid">
     <!-- Client -->
     <div class="form-group">
@@ -30,6 +35,7 @@
         <option value="">— Sélectionner un client —</option>
       </select>
     </div>
+
     <!-- Salle -->
     <div class="form-group">
       <label>Salle *</label>
@@ -41,16 +47,19 @@
         </option>
       </select>
     </div>
+
     <!-- Date début -->
     <div class="form-group">
       <label>Date et heure de début *</label>
       <input type="datetime-local" ng-model="vm.form._debut" required class="form-control" />
     </div>
+
     <!-- Date fin -->
     <div class="form-group">
       <label>Date et heure de fin *</label>
       <input type="datetime-local" ng-model="vm.form._fin" required class="form-control" />
     </div>
+
     <!-- Statut (édit seulement) -->
     <div class="form-group" ng-if="vm.enEdition">
       <label>Statut</label>
@@ -60,6 +69,7 @@
         <option value="termine">Terminé</option>
       </select>
     </div>
+
     <!-- Motif -->
     <div class="form-group form-group-full">
       <label>Motif / Objet</label>
@@ -67,6 +77,7 @@
                 placeholder="Ex : Conférence annuelle, Réunion d'équipe…"></textarea>
     </div>
   </div>
+
   <div class="form-actions">
     <button class="btn-primary" ng-click="vm.sauvegarder()">
       {{ vm.enEdition ? 'Enregistrer' : 'Créer' }}
@@ -74,10 +85,13 @@
     <button class="btn-secondary" ng-click="vm.annulerForm()">Annuler</button>
   </div>
 </div>
+
+<!-- ── Tableau des réservations ──────────────────────────────────────────── -->
 <div class="card" ng-if="!vm.chargement">
   <div class="table-empty" ng-if="vm.reservationsFiltrees().length === 0">
     Aucune réservation trouvée.
   </div>
+
   <div class="table-responsive" ng-if="vm.reservationsFiltrees().length > 0">
     <table class="data-table">
       <thead>
@@ -121,4 +135,5 @@
     </table>
   </div>
 </div>
+
 <div class="loading-spinner" ng-if="vm.chargement">Chargement…</div>

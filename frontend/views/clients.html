@@ -5,9 +5,11 @@
   <h1>👥 Clients</h1>
   <button class="btn-primary" ng-click="vm.nouveau()">+ Nouveau client</button>
 </div>
+
 <!-- Alertes -->
 <div class="alert alert-succes" ng-if="vm.message">{{ vm.message }}</div>
 <div class="alert alert-erreur" ng-if="vm.erreur">{{ vm.erreur }}</div>
+
 <!-- Recherche -->
 <div class="filtres-bar">
   <input type="text" placeholder="Recherche par nom, prénom ou email…"
@@ -15,8 +17,11 @@
          ng-change="vm.chercher()"
          class="input-search" />
 </div>
+
+<!-- ── Formulaire ─────────────────────────────────────────────────────────── -->
 <div class="card form-card" ng-if="vm.modeForm">
   <h2>{{ vm.enEdition ? 'Modifier le client' : 'Nouveau client' }}</h2>
+
   <div class="form-grid">
     <div class="form-group">
       <label>Nom *</label>
@@ -39,14 +44,19 @@
       <input type="email" ng-model="vm.form.email" class="form-control" placeholder="dominique@hotel.mg" />
     </div>
   </div>
+
   <div class="form-actions">
     <button class="btn-primary"   ng-click="vm.sauvegarder()">{{ vm.enEdition ? 'Enregistrer' : 'Créer' }}</button>
     <button class="btn-secondary" ng-click="vm.annulerForm()">Annuler</button>
   </div>
 </div>
+
+<!-- ── Grille des clients ─────────────────────────────────────────────────── -->
 <div class="loading-spinner" ng-if="vm.chargement">Chargement…</div>
+
 <div class="clients-grid" ng-if="!vm.chargement && !vm.clientSelectionne">
   <div class="table-empty" ng-if="vm.clients.length === 0">Aucun client enregistré.</div>
+
   <div class="client-card" ng-repeat="c in vm.clients">
     <div class="client-avatar">{{ c.prenom[0] }}{{ c.nom[0] }}</div>
     <div class="client-info">
@@ -62,14 +72,18 @@
     </div>
   </div>
 </div>
+
+<!-- ── Détail des réservations d'un client ──────────────────────────────── -->
 <div class="card" ng-if="vm.clientSelectionne">
   <div class="detail-header">
     <h2>Réservations de {{ vm.clientSelectionne.prenom }} {{ vm.clientSelectionne.nom }}</h2>
     <button class="btn-secondary" ng-click="vm.fermerDetail()">← Retour</button>
   </div>
+
   <div class="table-empty" ng-if="vm.reservationsClient.length === 0">
     Ce client n'a aucune réservation.
   </div>
+
   <div class="table-responsive" ng-if="vm.reservationsClient.length > 0">
     <table class="data-table">
       <thead>

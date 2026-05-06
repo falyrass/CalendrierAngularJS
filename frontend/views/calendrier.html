@@ -3,6 +3,7 @@
      ═════════════════════════════════════════════════════════════════════ -->
 <div class="page-header">
   <h1>📅 Calendrier des réservations</h1>
+
   <!-- Sélecteur de vue -->
   <div class="vue-selector">
     <button ng-class="{'btn-active': vm.vue==='jour'}"    ng-click="vm.changerVue('jour')">    Jour    </button>
@@ -10,15 +11,19 @@
     <button ng-class="{'btn-active': vm.vue==='mois'}"    ng-click="vm.changerVue('mois')">    Mois    </button>
   </div>
 </div>
+
 <!-- Barre de navigation temporelle -->
 <div class="cal-toolbar">
   <button class="btn-nav" ng-click="vm.precedent()">&#8592;</button>
   <span class="cal-titre">{{ vm.titre() }}</span>
   <button class="btn-nav" ng-click="vm.suivant()">&#8594;</button>
   <button class="btn-today" ng-click="vm.aujourd_hui()">Aujourd'hui</button>
+
   <div class="cal-loading" ng-if="vm.chargement">Chargement…</div>
 </div>
+
 <div class="alert alert-erreur" ng-if="vm.erreur">{{ vm.erreur }}</div>
+
 <!-- ──────────────────────────────────────────────────────────────────────
      VUE JOUR
      ────────────────────────────────────────────────────────────────────── -->
@@ -50,6 +55,7 @@
     </div>
   </div>
 </div>
+
 <!-- ──────────────────────────────────────────────────────────────────────
      VUE SEMAINE
      ────────────────────────────────────────────────────────────────────── -->
@@ -73,6 +79,7 @@
     </div>
   </div>
 </div>
+
 <!-- ──────────────────────────────────────────────────────────────────────
      VUE MOIS
      ────────────────────────────────────────────────────────────────────── -->

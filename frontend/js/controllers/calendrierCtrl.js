@@ -1,9 +1,13 @@
 'use strict';
+
 angular.module('reservationApp')
+
 .controller('CalendrierCtrl', [
   '$scope', 'ReservationService', 'SalleService', '$filter',
   function ($scope, ReservationService, SalleService, $filter) {
     var vm = this;
+
+    // ── État ──────────────────────────────────────────────────────────────────
     vm.vue          = 'jour';    // 'jour', 'semaine', 'mois'
     vm.dateRef      = new Date();
     vm.dateRef.setHours(0, 0, 0, 0);
@@ -11,7 +15,11 @@ angular.module('reservationApp')
     vm.salles       = [];
     vm.chargement   = false;
     vm.erreur       = null;
+
+    // ── Chargement des salles ─────────────────────────────────────────────────
     SalleService.liste().then(function (r) { vm.salles = r.data; });
+
+    // ── Navigation ────────────────────────────────────────────────────────────
     vm.precedent = function () { vm.deplacer(-1); };
     vm.suivant   = function () { vm.deplacer(1);  };
     vm.aujourd_hui = function () {
@@ -19,6 +27,7 @@ angular.module('reservationApp')
       vm.dateRef.setHours(0, 0, 0, 0);
       vm.charger();
     };
+
     vm.deplacer = function (delta) {
       var d = new Date(vm.dateRef);
       if (vm.vue === 'jour')    { d.setDate(d.getDate() + delta); }
@@ -27,10 +36,13 @@ angular.module('reservationApp')
       vm.dateRef = d;
       vm.charger();
     };
+
     vm.changerVue = function (vue) {
       vm.vue = vue;
       vm.charger();
     };
+
+    // ── Plage de dates selon la vue ───────────────────────────────────────────
     vm.plage = function () {
       var from, to, d = new Date(vm.dateRef);
       if (vm.vue === 'jour') {
@@ -48,6 +60,8 @@ angular.module('reservationApp')
       }
       return { from: from, to: to };
     };
+
+    // ── Titre affiché ─────────────────────────────────────────────────────────
     vm.titre = function () {
       var d = vm.dateRef;
       var moisFr = ['Janvier','Février','Mars','Avril','Mai','Juin',
@@ -63,6 +77,8 @@ angular.module('reservationApp')
         return moisFr[d.getMonth()] + ' ' + d.getFullYear();
       }
     };
+
+    // ── Chargement des réservations ───────────────────────────────────────────
     vm.charger = function () {
       vm.chargement = true;
       vm.erreur     = null;
@@ -75,26 +91,36 @@ angular.module('reservationApp')
         .catch(function () { vm.erreur = 'Erreur de chargement des réservations'; })
         .finally(function () { vm.chargement = false; });
     };
+
+    // ── Construction des structures de vue ────────────────────────────────────
     vm.construireVue = function () {
       if (vm.vue === 'jour')    { vm.vueJour    = _construireJour(vm.dateRef, vm.reservations, vm.salles); }
       if (vm.vue === 'semaine') { vm.vueSemaine = _construireSemaine(vm.dateRef, vm.reservations); }
       if (vm.vue === 'mois')    { vm.vueMois    = _construireMois(vm.dateRef, vm.reservations); }
     };
+
+    // ── Couleur selon statut ──────────────────────────────────────────────────
     vm.couleurStatut = function (statut) {
       var c = { reserve: '#3498db', en_cours: '#e67e22', termine: '#95a5a6' };
       return c[statut] || '#bdc3c7';
     };
+
     vm.classeStatut = function (statut) {
       var c = { reserve: 'badge-reserve', en_cours: 'badge-encours', termine: 'badge-termine' };
       return c[statut] || '';
     };
+
+    // ── Initialisation ────────────────────────────────────────────────────────
     vm.charger();
+
+    // ── Helpers privés ────────────────────────────────────────────────────────
     function _isoDate(d) {
       var yy = d.getFullYear();
       var mm = String(d.getMonth() + 1).padStart(2, '0');
       var dd = String(d.getDate()).padStart(2, '0');
       return yy + '-' + mm + '-' + dd;
     }
+
     function _lundiDeLaSemaine(d) {
       var lundi = new Date(d);
       var jour  = lundi.getDay(); // 0=dim
@@ -103,15 +129,18 @@ angular.module('reservationApp')
       lundi.setHours(0, 0, 0, 0);
       return lundi;
     }
+
     function _construireJour(dateRef, reservations, salles) {
       var dateStr = _isoDate(dateRef);
       var parSalle = {};
       salles.forEach(function (s) { parSalle[s.id] = []; });
+
       reservations.forEach(function (r) {
         if (parSalle[r.salle_id]) {
           parSalle[r.salle_id].push(r);
         }
       });
+
       return {
         date : dateStr,
         salles: salles.map(function (s) {
@@ -119,6 +148,7 @@ angular.module('reservationApp')
         })
       };
     }
+
     function _construireSemaine(dateRef, reservations) {
       var lundi = _lundiDeLaSemaine(dateRef);
       var jours = [];
@@ -135,6 +165,7 @@ angular.module('reservationApp')
       }
       return { jours: jours };
     }
+
     function _construireMois(dateRef, reservations) {
       var annee = dateRef.getFullYear();
       var mois  = dateRef.getMonth();
@@ -142,6 +173,7 @@ angular.module('reservationApp')
       var dernier = new Date(annee, mois + 1, 0);
       var semaines = [];
       var cursor   = _lundiDeLaSemaine(premier);
+
       while (cursor <= dernier) {
         var semaine = [];
         for (var i = 0; i < 7; i++) {
